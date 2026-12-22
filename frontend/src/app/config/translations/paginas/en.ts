@@ -59,8 +59,8 @@ export const paginas: Translation = {
   },
   aviso: {
     etiqueta: 'Coming soon',
-    titulo: 'We are not taking online bookings yet',
-    texto: 'Hospedaje Sebastián is getting ready to open. Very soon you will be able to book and pay for your stay on this website.',
+    titulo: 'Hospedaje Sebastián is not available yet',
+    texto: 'Hospedaje Sebastián is not open yet. The opening is planned for late January or early February.',
     suave: 'In the meantime, take a look at our rooms and services.',
     entendido: 'Got it',
     verHabitaciones: 'See rooms',

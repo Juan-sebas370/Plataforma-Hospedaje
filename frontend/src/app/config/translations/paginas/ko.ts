@@ -59,8 +59,8 @@ export const paginas: Translation = {
   },
   aviso: {
     etiqueta: '오픈 예정',
-    titulo: '아직 온라인 예약을 받지 않습니다',
-    texto: 'Hospedaje Sebastián은 오픈을 준비하고 있습니다. 곧 이 웹사이트에서 숙박을 예약하고 결제하실 수 있습니다.',
+    titulo: 'Hospedaje Sebastián은 아직 이용할 수 없습니다',
+    texto: 'Hospedaje Sebastián은 아직 오픈하지 않았습니다. 1월 말 또는 2월 초 오픈을 예정하고 있습니다.',
     suave: '그동안 객실과 서비스를 둘러보세요.',
     entendido: '확인',
     verHabitaciones: '객실 보기',

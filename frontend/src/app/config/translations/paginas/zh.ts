@@ -59,8 +59,8 @@ export const paginas: Translation = {
   },
   aviso: {
     etiqueta: '即将开业',
-    titulo: '我们暂不接受在线预订',
-    texto: 'Hospedaje Sebastián 正在筹备开业。很快您就可以在本网站预订并支付住宿费用。',
+    titulo: 'Hospedaje Sebastián 暂未开放',
+    texto: 'Hospedaje Sebastián 尚未开放。预计将在一月底或二月初开业。',
     suave: '在此期间，欢迎了解我们的客房和服务。',
     entendido: '知道了',
     verHabitaciones: '查看客房',

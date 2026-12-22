@@ -7,7 +7,7 @@ export const environment = {
   wsUrl: 'ws://localhost:8080/ws',
 
   // Ver environment.production.ts
-  reservasHabilitadas: true,
+  reservasHabilitadas: false,
 
   // Timeouts
   requestTimeout: 30000,

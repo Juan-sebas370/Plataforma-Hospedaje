@@ -59,8 +59,8 @@ export const paginas: Translation = {
   },
   aviso: {
     etiqueta: 'Próximamente',
-    titulo: 'Aún no recibimos reservas en línea',
-    texto: 'Hospedaje Sebastián está terminando de preparar su apertura. Muy pronto podrás reservar y pagar tu estadía desde esta página.',
+    titulo: 'Aún no está disponible el hospedaje',
+    texto: 'Hospedaje Sebastián aún no está abierto. Se proyecta la apertura para finales de enero o principios de febrero.',
     suave: 'Mientras tanto, te invitamos a conocer nuestras habitaciones y servicios.',
     entendido: 'Entendido',
     verHabitaciones: 'Ver habitaciones',
