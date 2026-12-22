@@ -482,10 +482,11 @@
   background: white;
 }
 .pisos-grid {
-  max-width: 1200px;
+  max-width: 760px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
   gap: 2rem;
 }
 .piso-card {
@@ -508,19 +509,6 @@
   flex-direction: column;
   gap: 0.6rem;
   position: relative;
-}
-.piso-completo-visual {
-  background: linear-gradient(135deg, #D1902C 0%, #0A3D6D 100%);
-}
-.piso-estrella-badge {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #8A5A12;
-  background: white;
-  padding: 0.2rem 0.7rem;
-  border-radius: 20px;
-  width: fit-content;
-  margin-bottom: 0.2rem;
 }
 .piso-numero {
   font-family: 'Playfair Display', serif;
@@ -562,7 +550,6 @@
   font-weight: 500;
 }
 .piso-stat svg { color: #0E5A9C; flex-shrink: 0; }
-.piso-completo .piso-stat svg { color: #8A5A12; }
 .btn-piso {
   display: inline-flex;
   align-items: center;
@@ -584,10 +571,6 @@
   transform: translateY(-2px);
   box-shadow: 0 8px 22px rgba(14,90,156,0.3);
 }
-.btn-piso-completo {
-  background: linear-gradient(135deg, #D1902C, #0A3D6D);
-}
-.btn-piso-completo:hover { box-shadow: 0 8px 22px rgba(209,144,44,0.35); }
 
 /* ══════════════════════════════════════════════
    GALERÍA
@@ -1121,7 +1104,7 @@
 @media (max-width: 1200px) {
   .servicios-grid { grid-template-columns: repeat(3, 1fr); }
   .tipos-grid     { grid-template-columns: repeat(2, 1fr); }
-  .pisos-grid     { grid-template-columns: repeat(2, 1fr); }
+  .pisos-grid     { grid-template-columns: minmax(0, 760px); }
   .buscador-grid  {
     grid-template-columns: repeat(2, 1fr);
   }

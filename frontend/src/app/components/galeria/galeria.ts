@@ -39,27 +39,6 @@ export class Galeria {
       descripcion: 'gal.comun'
     },
     {
-      id: 2,
-      titulo: 'gal.habitacion', p: { n: '101' },
-      categoria: 'habitaciones',
-      imagen: 'assets/habitaciones/piso1/hab101-v2.jpg',
-      descripcion: 'gal.piso1'
-    },
-    {
-      id: 3,
-      titulo: 'gal.habitacion', p: { n: '102' },
-      categoria: 'habitaciones',
-      imagen: 'assets/habitaciones/piso1/hab102-v2.jpg',
-      descripcion: 'gal.piso1'
-    },
-    {
-      id: 4,
-      titulo: 'gal.habitacion', p: { n: '103' },
-      categoria: 'habitaciones',
-      imagen: 'assets/habitaciones/piso1/hab103-v2.jpg',
-      descripcion: 'gal.piso1'
-    },
-    {
       id: 5,
       titulo: 'gal.habitacion', p: { n: '201' },
       categoria: 'habitaciones',
@@ -86,20 +65,6 @@ export class Galeria {
       categoria: 'habitaciones',
       imagen: 'assets/habitaciones/piso2/hab204-v2.jpg',
       descripcion: 'gal.piso2'
-    },
-    {
-      id: 15,
-      titulo: 'gal.bano', p: { n: '101' },
-      categoria: 'habitaciones',
-      imagen: 'assets/habitaciones/piso1/hab101-bano.jpg',
-      descripcion: 'gal.banoPrivado'
-    },
-    {
-      id: 16,
-      titulo: 'gal.banos', p: { a: '102', b: '103' },
-      categoria: 'habitaciones',
-      imagen: 'assets/habitaciones/piso1/hab102-103-bano.jpg',
-      descripcion: 'gal.banoCompartido'
     },
     {
       id: 17,

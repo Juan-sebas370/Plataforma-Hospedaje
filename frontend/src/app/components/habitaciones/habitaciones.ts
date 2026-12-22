@@ -35,9 +35,6 @@ export class Habitaciones implements OnInit, OnDestroy {
   private isBrowser = false;
 
   private readonly imagenesPorHabitacion: Record<string, string> = {
-    '101': 'assets/habitaciones/piso1/hab101-v2.jpg',
-    '102': 'assets/habitaciones/piso1/hab102-v2.jpg',
-    '103': 'assets/habitaciones/piso1/hab103-v2.jpg',
     '201': 'assets/habitaciones/piso2/hab201.jpg',
     '202': 'assets/habitaciones/piso2/hab202.jpg',
     '203': 'assets/habitaciones/piso2/hab203-v2.jpg',
@@ -76,37 +73,13 @@ export class Habitaciones implements OnInit, OnDestroy {
 
   pisoResumen = [
     {
-      piso: 1,
-      titulo: 'habs.piso1',
-      descripcion:
-        'habs.desc1',
-      habitaciones: 3,
-      capacidad: 8,
-      camasDobles: 3,
-      camarotes: 1,
-      detalles: [
-        {
-          nombre: '101',
-          descripcion:
-            'habs.d101',
-        },
-        {
-          nombre: '102',
-          descripcion: 'habs.d102',
-        },
-        {
-          nombre: '103',
-          descripcion: 'habs.d103',
-        },
-      ],
-    },
-    {
       piso: 2,
       titulo: 'habs.piso2',
       descripcion:
         'habs.desc2',
       habitaciones: 4,
-      capacidad: 12,
+      capacidadMin: 8,
+      capacidad: 14,
       camasDobles: 4,
       camarotes: 2,
       detalles: [
@@ -251,9 +224,9 @@ export class Habitaciones implements OnInit, OnDestroy {
     });
     this.limpiarFiltros();
     this.cargarHabitaciones();
-    // Desde "Ver Piso 1 / Piso 2" del inicio: llega con el filtro del piso ya elegido.
+    // Desde "Ver Piso 2" del inicio: llega con el filtro del piso ya elegido.
     const piso = this.route.snapshot.queryParamMap.get('piso');
-    if (piso === '1' || piso === '2') this.aplicarFiltro(`Piso ${piso}`);
+    if (piso === '2') this.aplicarFiltro('Piso 2');
   }
 
   cargarHabitaciones() {
@@ -267,10 +240,11 @@ export class Habitaciones implements OnInit, OnDestroy {
     this.habitacionService.obtenerTodas().subscribe({
       next: (habitaciones) => {
         const datos = Array.isArray(habitaciones) ? habitaciones : [];
+        const piso2 = datos.filter(habitacion => habitacion.piso === 2);
 
-        if (datos.length >= 6) {
+        if (piso2.length >= 4) {
           this.zone.run(() => {
-            this.habitaciones = datos.map(habitacion => this.normalizarHabitacion(habitacion));
+            this.habitaciones = piso2.map(habitacion => this.normalizarHabitacion(habitacion));
             this.aplicarFiltros();
             this.cdr.detectChanges();
           });
@@ -330,10 +304,7 @@ export class Habitaciones implements OnInit, OnDestroy {
   get recomendacion(): string {
     if (!this.tieneBusqueda || this.alternativasEspacio.length === 0) return '';
     const pisoConveniente = this.alternativasEspacio.some(alternativa => alternativa.conveniente);
-    if (this.totalHuespedes >= 13) {
-      return 'habs.recCasa';
-    }
-    if (this.totalHuespedes >= 9) {
+    if (this.totalHuespedes >= 8) {
       return pisoConveniente
         ? 'habs.recPisoComodo'
         : 'habs.recPisoCapacidad';
@@ -360,13 +331,11 @@ export class Habitaciones implements OnInit, OnDestroy {
     }
 
     const pisos = [
-      { id: 'piso1', nombre: 'habs.altPiso1', capacidad: 8, precio: 550000, ocupado: this.disponibilidad.piso1Ocupado },
-      { id: 'piso2', nombre: 'habs.altPiso2', capacidad: 12, precio: 550000, ocupado: this.disponibilidad.piso2Ocupado },
-      { id: 'completo', nombre: 'habs.altCasa', capacidad: 20, precio: 1200000, ocupado: this.disponibilidad.piso1Ocupado || this.disponibilidad.piso2Ocupado },
+      { id: 'piso2', nombre: 'habs.altPiso2', capacidad: 14, precio: 550000, ocupado: this.disponibilidad.piso2Ocupado },
     ];
 
     return pisos
-      .filter(piso => !piso.ocupado && piso.capacidad >= total)
+      .filter(piso => !piso.ocupado && total >= 8 && piso.capacidad >= total)
       .map(piso => ({
         ...piso,
         precioHabitaciones,
@@ -431,59 +400,7 @@ export class Habitaciones implements OnInit, OnDestroy {
 
   usarDatosEjemplo() {
     this.habitaciones = [
-      // PISO 1 (ARRIBA) - 4 Habitaciones
-      {
-        id: 1,
-        numero: '101',
-        tipo: 'Doble',
-        piso: 1,
-        capacidad: 4,
-        precioNoche: 120000,
-        descripcion: 'Habitación principal del piso 1 con cama doble y camarote. Baño privado, ideal para 4 personas en un ambiente acogedor.',
-        servicios: ['WiFi gratis', 'Agua caliente', 'Cocina equipada', 'Lavandería'],
-        imagenes: ['assets/habitaciones/piso1/hab101-v2.jpg', 'assets/habitaciones/piso1/hab101-bano.jpg'],
-        estado: 'DISPONIBLE',
-        climatizacion: false,
-        television: false,
-        wifi: true,
-        bano: true,
-        minibar: false
-      },
-      {
-        id: 2,
-        numero: '102',
-        tipo: 'Doble',
-        piso: 1,
-        capacidad: 2,
-        precioNoche: 100000,
-        descripcion: 'Habitación doble con cama matrimonial. Comparte baño con la habitación 103. Cómoda y tranquila.',
-        servicios: ['WiFi gratis', 'Agua caliente', 'Cocina equipada'],
-        imagenes: ['assets/habitaciones/piso1/hab102-v2.jpg', 'assets/habitaciones/piso1/hab102-103-bano.jpg'],
-        estado: 'DISPONIBLE',
-        climatizacion: false,
-        television: false,
-        wifi: true,
-        bano: false,
-        minibar: false
-      },
-      {
-        id: 3,
-        numero: '103',
-        tipo: 'Doble',
-        piso: 1,
-        capacidad: 2,
-        precioNoche: 100000,
-        descripcion: 'Habitación doble con cama matrimonial. Comparte baño con la habitación 102. Ambiente tranquilo y acogedor.',
-        servicios: ['WiFi gratis', 'Agua caliente', 'Cocina equipada', 'Lavandería'],
-        imagenes: ['assets/habitaciones/piso1/hab103-v2.jpg', 'assets/habitaciones/piso1/hab102-103-bano.jpg'],
-        estado: 'DISPONIBLE',
-        climatizacion: false,
-        television: false,
-        wifi: true,
-        bano: false,
-        minibar: false
-      },
-      // PISO 2 (ABAJO) - 4 Habitaciones
+      // Segundo piso - 4 habitaciones
       {
         id: 5,
         numero: '201',
@@ -580,9 +497,7 @@ export class Habitaciones implements OnInit, OnDestroy {
   aplicarFiltros() {
     let resultado = [...this.habitaciones];
 
-    if (this.filtroActivo === 'Piso 1') {
-      resultado = resultado.filter(h => h.piso === 1);
-    } else if (this.filtroActivo === 'Piso 2') {
+    if (this.filtroActivo === 'Piso 2') {
       resultado = resultado.filter(h => h.piso === 2);
     } else if (this.filtroActivo !== 'Todas') {
       resultado = resultado.filter(h => h.tipo === this.filtroActivo);
@@ -695,7 +610,9 @@ export class Habitaciones implements OnInit, OnDestroy {
     let resultado = [...this.habitaciones];
 
     // Aplicar filtros básicos primero
-    if (this.filtroActivo !== 'Todas') {
+    if (this.filtroActivo === 'Piso 2') {
+      resultado = resultado.filter(h => h.piso === 2);
+    } else if (this.filtroActivo !== 'Todas') {
       resultado = resultado.filter((h) => h.tipo === this.filtroActivo);
     }
 

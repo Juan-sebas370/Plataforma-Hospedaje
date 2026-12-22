@@ -138,23 +138,12 @@ export class Home implements OnInit, OnDestroy {
   // ── Pisos ──────────────────────────────────────────────────
   pisos: Piso[] = [
     {
-      numero: 1,
-      nombre: 'inicio.pisos.piso1',
-      ver: 'inicio.pisos.verPiso1',
-      descripcion: 'inicio.pisos.desc1',
-      capacidadMin: 6,
-      capacidadMax: 8,
-      habitaciones: 3,
-      camasDobles: 3,
-      camarotes: 1,
-    },
-    {
       numero: 2,
       nombre: 'inicio.pisos.piso2',
       ver: 'inicio.pisos.verPiso2',
       descripcion: 'inicio.pisos.desc2',
       capacidadMin: 8,
-      capacidadMax: 12,
+      capacidadMax: 14,
       habitaciones: 4,
       camasDobles: 4,
       camarotes: 2,
@@ -166,9 +155,8 @@ export class Home implements OnInit, OnDestroy {
     { src: 'assets/habitaciones/piso2/hab201.jpg',   alt: 'inicio.galeria.habitacion', n: '201' },
     { src: 'assets/habitaciones/piso2/hab202.jpg',   alt: 'inicio.galeria.habitacion', n: '202' },
     { src: 'assets/habitaciones/piso2/hab203-v2.jpg',    alt: 'inicio.galeria.habitacion', n: '203' },
-    { src: 'assets/habitaciones/piso1/hab101-v2.jpg',    alt: 'inicio.galeria.habitacion', n: '101' },
+    { src: 'assets/habitaciones/piso2/hab204-v2.jpg',    alt: 'inicio.galeria.habitacion', n: '204' },
     { src: 'assets/habitaciones/espacios/mezanine.jpg', alt: 'inicio.galeria.mezanine', n: '' },
-    { src: 'assets/habitaciones/piso1/hab102-v2.jpg',    alt: 'inicio.galeria.habitacion', n: '102' },
   ];
 
   // ── Servicios ──────────────────────────────────────────────

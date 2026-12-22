@@ -21,57 +21,6 @@ export class HabitacionDetalle implements OnInit {
 
   private datosEjemplo: Habitacion[] = [
     {
-      id: 7,
-      numero: '101',
-      tipo: 'Doble',
-      piso: 1,
-      capacidad: 4,
-      precioNoche: 120000,
-      descripcion: 'Habitación principal del piso 1 con cama doble y camarote. Baño privado, ideal para 4 personas en un ambiente acogedor.',
-      servicios: ['WiFi gratis', 'Agua caliente', 'Cocina equipada', 'Lavandería'],
-      imagenes: ['assets/habitaciones/piso1/hab101-v2.jpg', 'assets/habitaciones/piso1/hab101-bano.jpg'],
-      estado: 'DISPONIBLE',
-      climatizacion: false,
-      television: false,
-      wifi: true,
-      bano: true,
-      minibar: false
-    },
-    {
-      id: 8,
-      numero: '102',
-      tipo: 'Doble',
-      piso: 1,
-      capacidad: 2,
-      precioNoche: 100000,
-      descripcion: 'Habitación doble con cama matrimonial. Comparte baño con la habitación 103. Cómoda y tranquila.',
-      servicios: ['WiFi gratis', 'Agua caliente', 'Cocina equipada'],
-      imagenes: ['assets/habitaciones/piso1/hab102-v2.jpg', 'assets/habitaciones/piso1/hab102-103-bano.jpg'],
-      estado: 'DISPONIBLE',
-      climatizacion: false,
-      television: false,
-      wifi: true,
-      bano: false,
-      minibar: false
-    },
-    {
-      id: 9,
-      numero: '103',
-      tipo: 'Doble',
-      piso: 1,
-      capacidad: 2,
-      precioNoche: 100000,
-      descripcion: 'Habitación doble con cama matrimonial. Comparte baño con la habitación 102. Ambiente tranquilo y acogedor.',
-      servicios: ['WiFi gratis', 'Agua caliente', 'Cocina equipada', 'Lavandería'],
-      imagenes: ['assets/habitaciones/piso1/hab103-v2.jpg', 'assets/habitaciones/piso1/hab102-103-bano.jpg'],
-      estado: 'DISPONIBLE',
-      climatizacion: false,
-      television: false,
-      wifi: true,
-      bano: false,
-      minibar: false
-    },
-    {
       id: 10,
       numero: '201',
       tipo: 'Doble',
@@ -178,6 +127,13 @@ export class HabitacionDetalle implements OnInit {
 
     this.habitacionService.obtenerPorId(id).subscribe({
       next: (habitacion) => {
+        if (habitacion.piso !== 2) {
+          this.habitacion = null;
+          this.error = 'habs.noEncontrada';
+          this.cargando = false;
+          this.cdr.detectChanges();
+          return;
+        }
         // Las habitaciones creadas en SOGO pueden no traer fotos: se usan las del catálogo,
         // buscadas por número porque el id depende de la base de datos.
         const delCatalogo = this.datosEjemplo.find((item) => item.numero === habitacion.numero);
