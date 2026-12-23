@@ -97,20 +97,13 @@ export class Home implements OnInit, OnDestroy {
     fechaSalida: '',
     adultos: 2,
     ninos: 0,
-    tipoReserva: 'individual',
+    tipoReserva: 'familiar',
   };
   fechaMinima = '';
   errorBusqueda = '';
 
   // ── Tipos de reserva ───────────────────────────────────────
   tiposReserva: TipoReserva[] = [
-    {
-      id: 'individual',
-      nombre: 'inicio.tipos.individual.nombre',
-      descripcion: 'inicio.tipos.individual.desc',
-      precio: 'inicio.tipos.individual.precio',
-      icon: 'user',
-    },
     {
       id: 'familiar',
       nombre: 'inicio.tipos.familiar.nombre',
@@ -258,7 +251,7 @@ export class Home implements OnInit, OnDestroy {
       ninos3: 0,
       ninos10: this.busqueda.ninos,
       ninos11: 0,
-      tipoReserva: this.busqueda.tipoReserva as 'individual' | 'familiar' | 'pasadia' | 'grupal',
+      tipoReserva: this.busqueda.tipoReserva as 'familiar' | 'pasadia' | 'grupal',
     });
 
     // Directo al proceso de reserva: con fechas y personas ya llenas, el
