@@ -334,24 +334,6 @@
   <!-- ══ HISTORIA DEL PROYECTO ══════════════════════════════ -->
   <app-sobre-proyecto />
 
-  <!-- ══ PET FRIENDLY ═══════════════════════════════════════ -->
-  <section class="pet-section">
-    <div class="pet-inner">
-      <div class="pet-icono-wrap">
-        <img src="assets/habitaciones/espacios/petfriendly.jpg" [alt]="'inicio.mascotas.alt' | translate" loading="lazy" />
-      </div>
-      <div class="pet-texto">
-        <span class="section-tag">{{ 'inicio.mascotas.etiqueta' | translate }}</span>
-        <h2>{{ 'inicio.mascotas.titulo' | translate }}</h2>
-        <p>{{ 'inicio.mascotas.texto' | translate }}</p>
-        <a class="btn-pet" routerLink="/servicios" fragment="mascotas">
-          {{ 'inicio.mascotas.boton' | translate }}
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- ══ GUÍA TURÍSTICA (carrusel) ═════════════════════════ -->
   @defer (on viewport) {
     <app-guia-turistica />

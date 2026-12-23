@@ -36,18 +36,6 @@ export class Servicios {
   /* ── Tipos de reserva ────────────────────────────────────── */
   readonly tiposReserva: TipoReserva[] = [
     {
-      id: 'individual',
-      titulo: 'serv.individual.titulo',
-      subtitulo: 'serv.individual.sub',
-      descripcion: 'serv.individual.desc',
-      horario: '3:00 p. m. – 12:00 p. m.',
-      capacidad: null,
-      precio: 'serv.individual.precio',
-      incluye: null,
-      disponibilidad: null,
-      destacado: false,
-    },
-    {
       id: 'familiar',
       titulo: 'serv.familiar.titulo',
       subtitulo: 'serv.familiar.sub',

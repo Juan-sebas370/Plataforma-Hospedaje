@@ -775,71 +775,6 @@
 .servicio-card p  { font-size: 0.8rem; opacity: 0.82; line-height: 1.5; margin: 0; }
 
 /* ══════════════════════════════════════════════
-   PET FRIENDLY
-   ══════════════════════════════════════════════ */
-.pet-section {
-  padding: 4rem 2rem;
-  background: #F8F4EE;
-}
-.pet-inner {
-  max-width: 900px;
-  margin: 0 auto;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.07);
-  border-left: 5px solid #0E5A9C;
-  padding: 2.5rem 3rem;
-  display: flex;
-  gap: 2.5rem;
-  align-items: center;
-}
-.pet-icono-wrap {
-  flex-shrink: 0;
-  width: 180px;
-  height: 180px;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
-}
-.pet-icono-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pet-texto {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-.pet-texto h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
-  color: #2B2B2B;
-  margin: 0;
-}
-.pet-texto p { color: #666; line-height: 1.7; font-size: 0.95rem; margin: 0; }
-.btn-pet {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: linear-gradient(135deg, #0E5A9C, #0A3D6D);
-  color: white;
-  border: none;
-  padding: 0.8rem 1.6rem;
-  border-radius: 50px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  font-family: inherit;
-  width: fit-content;
-}
-.btn-pet:hover {
-  transform: scale(1.03);
-  box-shadow: 0 8px 22px rgba(14,90,156,0.3);
-}
-
-/* ══════════════════════════════════════════════
    FILANDIA / UBICACIÓN
    ══════════════════════════════════════════════ */
 .filandia-section {
@@ -1129,7 +1064,7 @@
   .btn-buscar    { grid-column: 1 / -1; max-width: 100%; }
   .ninos-grid    { grid-template-columns: 1fr; }
   .tipos-section, .pisos-section, .servicios-section,
-  .galeria-section, .mezanine-section, .pet-section,
+  .galeria-section, .mezanine-section,
   .filandia-section, .testimonios-section, .cta-final {
     padding: 3.5rem 1.5rem;
   }
@@ -1138,8 +1073,6 @@
   .servicios-grid     { grid-template-columns: repeat(2, 1fr); }
   .galeria-grid       { grid-template-columns: 1fr 1fr; }
   .testimonios-grid   { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
-  .pet-inner          { flex-direction: column; padding: 2rem; }
-  .pet-icono-wrap     { width: 100%; height: 220px; }
   .cta-actions        { flex-direction: column; align-items: center; }
   .btn-cta-primary, .btn-cta-ghost { width: 100%; max-width: 300px; }
 }
@@ -1166,7 +1099,7 @@
   .hero-badge  { font-size: 0.72rem; }
   .buscador-card { padding: 1rem; }
   .tipos-section, .pisos-section, .servicios-section,
-  .galeria-section, .mezanine-section, .pet-section,
+  .galeria-section, .mezanine-section,
   .filandia-section, .testimonios-section, .cta-final {
     padding: 2.5rem 0.8rem;
   }

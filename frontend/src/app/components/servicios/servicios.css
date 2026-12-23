@@ -528,114 +528,6 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   PET FRIENDLY
-   ══════════════════════════════════════════════════════════ */
-.seccion-pet {
-  padding: 5rem 0;
-}
-
-.pet-card {
-  background: white;
-  border-radius: 24px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-  padding: 2.5rem 3rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: start;
-  border-left: 5px solid #0E5A9C;
-}
-
-.pet-contenido {
-  display: flex;
-  gap: 2rem;
-  align-items: center;
-}
-
-.pet-imagen {
-  flex-shrink: 0;
-  width: 220px;
-  height: 220px;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
-}
-
-.pet-imagen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.pet-texto h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
-  color: #2B2B2B;
-  margin: 0 0 0.6rem;
-}
-
-.pet-texto p {
-  color: #555;
-  line-height: 1.7;
-  font-size: 0.95rem;
-  margin: 0;
-}
-
-.pet-politica h3 {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #0E5A9C;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  margin: 0 0 1rem;
-}
-
-.pet-politica ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.5rem;
-}
-
-.pet-politica ul li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: #555;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid #F0EAE0;
-}
-
-.pet-politica ul li:last-child {
-  border-bottom: none;
-}
-
-.pet-politica ul li svg {
-  color: #0E5A9C;
-  flex-shrink: 0;
-}
-
-.pet-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.5rem;
-  background: linear-gradient(135deg, #0E5A9C, #0A3D6D);
-  color: white;
-  border: none;
-  border-radius: 50px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.pet-btn:hover {
-  transform: scale(1.03);
-  box-shadow: 0 8px 24px rgba(14, 90, 156, 0.3);
-}
-
-/* ══════════════════════════════════════════════════════════
    DESCUBRE FILANDIA
    ══════════════════════════════════════════════════════════ */
 .seccion-filandia {
@@ -976,12 +868,6 @@
 
 /* Tablets + small desktops */
 @media (max-width: 1024px) {
-  .pet-card {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: 2rem;
-  }
-
   .espacios-grid {
     grid-template-columns: 1fr;
   }
@@ -1022,7 +908,6 @@
   .seccion-comodidades,
   .seccion-espacios,
   .seccion-reservas,
-  .seccion-pet,
   .seccion-filandia {
     padding: 3.5rem 0;
   }
@@ -1104,21 +989,6 @@
     font-size: 0.8rem;
   }
 
-  .pet-contenido {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .pet-imagen {
-    width: 100%;
-    height: 240px;
-  }
-
-  .pet-card {
-    padding: 1.5rem;
-    border-left-width: 4px;
-  }
-
   .mapa-banner {
     padding: 1.5rem 1rem;
   }
@@ -1147,5 +1017,3 @@
   }
 }
 
-/* Ancla #mascotas: que la barra de navegación fija no tape el título al llegar */
-.seccion-pet { scroll-margin-top: 90px; }
