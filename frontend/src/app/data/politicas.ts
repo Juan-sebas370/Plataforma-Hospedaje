@@ -7,10 +7,10 @@
 // de fondo, se actualiza la versión aquí y en ReservaService.VERSION_POLITICAS.
 // =====================================================================
 
-export const VERSION_POLITICAS = '2026-10-20';
-export const VIGENTE_DESDE = '20 de octubre de 2026';
+export const VERSION_POLITICAS = '2027-01-01';
+export const VIGENTE_DESDE = '1 de enero de 2027';
 /** La misma fecha, para mostrarla en el idioma elegido. */
-export const VIGENTE_DESDE_ISO = '2026-10-20';
+export const VIGENTE_DESDE_ISO = '2027-01-01';
 
 /** Datos del hospedaje (GET /api/hospedaje, editables en SOGO). Vacíos → se usan los de por defecto. */
 export interface DatosHospedaje {
@@ -29,10 +29,10 @@ export const HOSPEDAJE_POR_DEFECTO: DatosHospedaje = {
   razonSocial: '',
   nit: '',
   rnt: '',
-  direccion: 'Carrera 3ra #5-65, Filandia, Quindío',
+  direccion: 'Carrera 3 # 5-65, Segundo Piso, Filandia, Quindío',
   correo: 'hospedajesebastianfilandia@gmail.com',
-  telefonos: '+57 314 755 6717 · +57 311 340 8867',
-  whatsapp: '+57 314 755 6717',
+  telefonos: '+57 311 340 8867 · +57 314 755 6717',
+  whatsapp: '+57 311 340 8867',
 };
 
 export type IdPolitica = 'reserva' | 'reglamento' | 'datos';
@@ -63,60 +63,74 @@ export function documentosPoliticas(h: DatosHospedaje): DocumentoPolitica[] {
   return [
     {
       id: 'reserva',
-      titulo: 'Política de reservas y cancelación',
-      corto: 'Reservas y cancelación',
-      intro: `Estas condiciones aplican a las reservas hechas en ${h.nombre} a través de esta página. Al confirmar tu reserva declaras que las leíste y las aceptas.`,
+      titulo: 'Políticas de reserva y servicio',
+      corto: 'Reservas y servicio',
+      intro: `Estas condiciones aplican a las reservas y servicios contratados en ${h.nombre}. Al confirmar una reserva declaras que las leíste y las aceptas.`,
       secciones: [
         {
-          titulo: 'Cómo se confirma tu reserva',
+          titulo: 'Compromiso legal y formalización',
           puntos: [
-            'Tu reserva queda confirmada cuando Wompi aprueba el pago del valor total. Mientras el pago no esté aprobado, la reserva queda pendiente.',
-            'Al confirmarse te enviamos un correo con tu código de reserva (RSV-…) y un código QR.',
-            'Las tarifas son por persona y por noche (pasadía y grupos de trabajo: por persona y por día), según la temporada de la fecha de llegada.',
-            'Bebés de 0 a 3 años no pagan; niños de 4 a 10 años pagan el 60 % de la tarifa; desde los 11 años se paga la tarifa completa.',
-            'El valor que ves antes de pagar es el que se cobra: se calcula con las tarifas vigentes en ese momento.',
+            'El establecimiento cumple con los requisitos legales exigidos por la Ruta de la Formalización del sector turismo en Colombia.',
+            'Adoptamos el código de conducta contra la explotación sexual comercial de niños, niñas y adolescentes. Rechazamos y denunciamos cualquier conducta que vulnere sus derechos.',
+            'La operación inicial del segundo piso está enfocada exclusivamente en Grupos Familiares, Pasadías y Equipos de Trabajo.',
           ],
         },
         {
-          titulo: 'Horarios',
+          titulo: 'Canal oficial y confirmación',
           puntos: [
-            'Llegada (check-in): de 3:00 p.m. a 10:00 p.m. Si vas a llegar más tarde, avísanos con anticipación.',
-            'Salida (check-out): hasta las 12:00 m.',
-            'Pasadía: de 10:00 a.m. a 8:00 p.m. Grupos de trabajo: de 8:00 a.m. a 6:00 p.m.',
-            'Llegar antes o salir más tarde solo es posible si hay disponibilidad; pregúntanos.',
+            'El Hospedaje Sebastián Filandia se reserva el derecho de admisión y permanencia.',
+            `Toda solicitud de reserva, cotización, soporte de pago, documentación de huéspedes y contratación de servicios adicionales se tramita por ${contacto}.`,
+            'Para bloquear la fecha de manera exclusiva se paga un anticipo del 50 % del valor total y se envía el comprobante al canal oficial. El pago queda sujeto a verificación bancaria.',
+            'El 50 % restante se cancela al momento de la llegada, antes del ingreso.',
+            'El titular o líder del grupo debe diligenciar y enviar antes de la llegada la Planilla de Registro con los datos exigidos para la Tarjeta de Registro de Alojamiento (TRA) y el Sistema de Información para el Reporte de Extranjeros (SIRE).',
+            'El huésped debe informar su hora estimada de llegada y mantener comunicación con el área de reservas. La factura electrónica o documento equivalente se emitirá a nombre del titular o líder del grupo.',
           ],
         },
         {
-          titulo: 'Cancelación y reembolsos',
+          titulo: 'Depósito de garantía',
           puntos: [
-            'Si cancelas hasta 72 horas antes de las 3:00 p.m. del día de llegada, te devolvemos el 100 % de lo pagado.',
-            'Si cancelas con menos de 72 horas o no llegas, se cobra el valor de la primera noche y te devolvemos el resto.',
-            'Pasadías y grupos de trabajo: reembolso del 100 % si cancelas hasta 72 horas antes; después no hay reembolso.',
-            'Si decides irte antes de la fecha de salida, las noches no usadas no se reembolsan.',
-            'Los reembolsos se hacen al mismo medio con el que pagaste, a través de Wompi. El tiempo en que se reflejan depende de tu banco o entidad.',
-            `Para cancelar, escríbenos con tu código de reserva a ${contacto}. Cuenta la fecha y hora en que recibimos tu mensaje.`,
+            'Al ingresar se solicita un depósito reembolsable de $350.000 COP.',
+            'El depósito respalda la integridad de la dotación de cocina, lencería, mobiliario, juegos, llaves e instalaciones del segundo piso.',
+            'Se reembolsa por transferencia bancaria en un plazo máximo de 24 horas posteriores al check-out, previa verificación del inventario.',
+            'Si ocurren daños o faltantes que superen el depósito, el titular asumirá la diferencia.',
           ],
         },
         {
-          titulo: 'Cambios de fecha',
+          titulo: 'Horarios, salida tardía y capacidad',
           puntos: [
-            'Puedes pedir un cambio de fechas escribiéndonos con tu código de reserva. Está sujeto a disponibilidad.',
-            'Si lo pides con al menos 72 horas de anticipación no tiene costo; solo se ajusta la diferencia si las nuevas fechas tienen otra tarifa.',
-            'Un cambio pedido con menos de 72 horas se trata como una cancelación.',
+            'Alojamiento: check-in desde las 3:00 p.m.; check-out hasta las 12:00 m.',
+            'Los horarios específicos de Pasadía y Equipos de Trabajo se rigen según el paquete contratado.',
+            'La salida tardía está sujeta a disponibilidad y aprobación previa por escrito. Tiene un costo de $20.000 COP por hora hasta las 2:00 p.m.',
+            'Entre las 2:00 p.m. y las 5:00 p.m. se cobra el 50 % de una noche; después de las 5:00 p.m. se cobra el 100 % de la tarifa nocturna.',
+            'El segundo piso opera para grupos con un mínimo de 8 y un máximo de 14 personas.',
+            'Solo ingresan las personas registradas en la planilla. Para incluir asistentes adicionales antes del ingreso, se debe solicitar autorización y pagar el valor correspondiente, sin superar las 14 personas.',
+            'No se permiten visitantes externos no registrados.',
+            'No se suministran camas extras ni cunas.',
+            'Debido a la estructura del inmueble, no contamos con ascensor ni rampa para personas en silla de ruedas.',
           ],
         },
         {
-          titulo: 'Si nosotros no podemos recibirte',
-          parrafos: [
-            'Si por fuerza mayor o por una causa nuestra no podemos prestarte el servicio, te devolvemos el 100 % de lo pagado o te ofrecemos nuevas fechas, como prefieras.',
+          titulo: 'Cancelaciones, cambios y fuerza mayor',
+          puntos: [
+            'Toda solicitud de cancelación o modificación debe enviarse por escrito al correo oficial o al WhatsApp oficial.',
+            'Con 15 días calendario o más de anticipación: reembolso del 100 % del anticipo, descontando costos financieros si aplican, o reprogramación sin penalidad.',
+            'Entre 7 y 14 días calendario de anticipación: se retiene el 50 % del anticipo. Si el cliente opta por reprogramar por única vez, el saldo queda sujeto a disponibilidad y ajuste de tarifa según temporada.',
+            'Con menos de 7 días calendario de anticipación o en caso de No-Show: se retiene el 100 % del anticipo.',
+            'Se permite reemplazar nombres de huéspedes registrados sin costo hasta 24 horas antes del ingreso, respetando el cupo contratado.',
+            'Grupo Familiar: no se cobra penalidad por incapacidad médica grave o fallecimiento del titular o de un familiar en primer grado de consanguinidad que viaje en el grupo, cierre vial oficial hacia Filandia o cancelación oficial de vuelos del grupo.',
+            'Equipo de Trabajo: no se cobra penalidad por emergencia operacional grave declarada por la empresa, cierre vial oficial o incapacidad médica del líder o facilitador indispensable.',
+            'Si la incapacidad afecta a menos del 30 % de los asistentes de un Equipo de Trabajo, el evento se mantiene vigente y la empresa puede reemplazar participantes.',
+            'Pasadía: no se cobra penalidad por incapacidad médica de urgencias del organizador o de un miembro del núcleo familiar ocurrida dentro de las 24 horas previas, o por alertas climáticas extremas oficiales que impidan el acceso al municipio.',
+            'Las lluvias habituales de la región y la congestión vehicular normal no constituyen fuerza mayor.',
+            'Para validar la excepción se debe enviar el soporte oficial en un plazo máximo de 48 horas. Una vez validado, el anticipo se convierte en un Bono de Reprogramación válido por 180 días calendario, sujeto a disponibilidad y ajuste de temporada.',
           ],
         },
         {
-          titulo: 'Registro de huéspedes',
+          titulo: 'Requisitos legales de ingreso',
           puntos: [
-            'Al llegar, cada huésped adulto presenta su documento de identidad (cédula, cédula de extranjería o pasaporte). Es obligatorio por ley para el registro hotelero; los huéspedes extranjeros se reportan a Migración Colombia.',
-            'Solo pueden hospedarse las personas incluidas en la reserva, y no pueden ser más de las reservadas.',
-            'Los menores de edad deben venir con su padre, su madre o un adulto responsable, y presentar su documento (registro civil o tarjeta de identidad). Si vienen con un adulto distinto a sus padres, este debe traer una autorización escrita de ellos.',
+            'Todo huésped, nacional o extranjero, adulto o menor, debe presentar su documento de identidad físico original al ingreso y haber enviado copia previamente con la planilla.',
+            'Se aceptan Cédula de Ciudadanía, Tarjeta de Identidad, Registro Civil, Pasaporte o Cédula de Extranjería.',
+            'Los menores deben ingresar acompañados de al menos uno de sus padres. Si viajan con un adulto distinto, se requiere autorización escrita autenticada por los padres y copia de sus documentos.',
           ],
         },
       ],
@@ -125,61 +139,43 @@ export function documentosPoliticas(h: DatosHospedaje): DocumentoPolitica[] {
       id: 'reglamento',
       titulo: 'Reglamento interno',
       corto: 'Reglamento interno',
-      intro: 'Para que todos disfruten su estadía y la casa se conserve en buen estado, te pedimos cumplir estas normas.',
+      intro: 'Estas normas buscan garantizar la seguridad, higiene, tranquilidad y buen estado del segundo piso para todos los huéspedes.',
       secciones: [
-        {
-          titulo: 'Convivencia',
-          puntos: [
-            'Horario de silencio: de 10:00 p.m. a 7:00 a.m. El resto del día, mantén la música y el volumen moderados.',
-            'Trata con respeto a los demás huéspedes, a los vecinos y a nuestro personal.',
-          ],
-        },
-        {
-          titulo: 'Visitantes',
-          parrafos: [
-            'No se permiten visitantes. Solo pueden ingresar a la casa las personas registradas en la reserva.',
-          ],
-        },
-        {
-          titulo: 'Prohibido fumar dentro de la casa',
-          parrafos: [
-            'No se permite fumar ni usar vapeadores dentro de la casa (habitaciones, baños y zonas comunes interiores). Solo se puede en las zonas exteriores.',
-          ],
-        },
         {
           titulo: 'Mascotas',
           puntos: [
-            'Somos pet friendly: se admite máximo una mascota por reserva. Avísanos al reservar (en el campo de observaciones).',
-            'La mascota está bajo el cuidado y la responsabilidad de su dueño, debe ir con correa en las zonas comunes y sus desechos deben recogerse.',
-            'No hay cargo fijo por la mascota: solo se cobran la limpieza o las reparaciones si deja daños o suciedad fuera de lo normal.',
+            'No se admiten mascotas debido a la distribución y características del segundo piso.',
+            'La prohibición busca garantizar la seguridad, higiene y bienestar tanto de los huéspedes como de los animales.',
           ],
         },
         {
-          titulo: 'Cuidado de la casa',
+          titulo: 'Ruido y eventos',
           puntos: [
-            'Cuida los muebles, la lencería y los equipos. Los daños causados por huéspedes o mascotas se cobran según el costo de reparación o reposición.',
-            'Si usas la cocina, déjala limpia y lava la loza que utilices.',
-            'Ayúdanos a ahorrar agua y energía: apaga luces y equipos cuando salgas.',
+            'La música debe mantenerse moderada durante el día y baja hasta las 10:00 p.m.',
+            'A partir de las 10:00 p.m. rige silencio nocturno en respeto al vecindario.',
+            'Las reuniones sociales o celebraciones diurnas solo están contempladas bajo la modalidad de Pasadía.',
+            'Las jornadas corporativas solo están contempladas bajo la modalidad de Equipos de Trabajo.',
+            'Los eventos se realizan dentro de los horarios pactados.',
           ],
         },
         {
-          titulo: 'Seguridad',
-          puntos: [
-            'Está prohibido ingresar armas, pólvora, sustancias ilícitas o materiales inflamables.',
-            'No se permiten fiestas ni eventos que no hayan sido contratados como pasadía o grupo de trabajo.',
-            'Cuida tus objetos de valor y cierra puertas y ventanas al salir. El hospedaje no responde por objetos dejados sin cuidado.',
+          titulo: 'Espacios libres de humo',
+          parrafos: [
+            'Está estrictamente prohibido fumar o vapear dentro de las habitaciones, baños, cocina, mezanine y demás áreas interiores.',
           ],
         },
         {
           titulo: 'Protección de niñas, niños y adolescentes',
-          parrafos: [
-            `${h.nombre} rechaza toda forma de explotación y abuso sexual de niñas, niños y adolescentes, y denuncia cualquier caso ante las autoridades, como lo exigen la Ley 679 de 2001 y la Ley 1336 de 2009. Si conoces un caso, denúncialo en la Línea 141 del ICBF o en la Línea 123.`,
+          puntos: [
+            'El establecimiento rechaza y denuncia cualquier conducta que vulnere los derechos de niñas, niños y adolescentes.',
+            'Se adopta estrictamente el código de conducta contra la explotación sexual comercial de niños, niñas y adolescentes.',
           ],
         },
         {
-          titulo: 'Si no se cumplen estas normas',
+          titulo: 'Disposiciones finales',
           parrafos: [
-            'Incumplir este reglamento puede llevar a terminar la estadía sin reembolso, además del cobro de los daños que se hayan causado.',
+            'Cualquier situación relacionada con la reserva, estadía o salida que no esté contemplada expresamente en este documento será revisada y concertada de mutuo acuerdo entre el huésped titular y la administración.',
+            'Las decisiones se adoptarán en el marco de la legislación turística colombiana vigente.',
           ],
         },
       ],
@@ -262,13 +258,13 @@ export function documentosPoliticas(h: DatosHospedaje): DocumentoPolitica[] {
 export function puntosClave(deDia: boolean): { icono: 'clock' | 'calendar' | 'moon' | 'users' | 'id'; texto: string }[] {
   return [
     deDia
-      ? { icono: 'clock', texto: 'Pasadía de 10:00 a.m. a 8:00 p.m. · grupos de trabajo de 8:00 a.m. a 6:00 p.m.' }
-      : { icono: 'clock', texto: 'Llegada de 3:00 p.m. a 10:00 p.m. · salida hasta las 12:00 m.' },
+      ? { icono: 'clock', texto: 'Pasadía y Equipos de Trabajo: horarios según el paquete contratado.' }
+      : { icono: 'clock', texto: 'Alojamiento: check-in desde las 3:00 p.m. · check-out hasta las 12:00 m.' },
     deDia
-      ? { icono: 'calendar', texto: 'Cancelación con reembolso total hasta 72 horas antes; después no hay reembolso.' }
-      : { icono: 'calendar', texto: 'Cancelación con reembolso total hasta 72 horas antes; después, o si no llegas, se cobra la primera noche.' },
-    { icono: 'moon', texto: 'Silencio de 10:00 p.m. a 7:00 a.m. No se fuma dentro de la casa.' },
-    { icono: 'users', texto: 'Solo ingresan las personas de la reserva: no se permiten visitantes.' },
-    { icono: 'id', texto: 'Cada adulto presenta su documento al llegar; los menores vienen con un adulto responsable.' },
+      ? { icono: 'calendar', texto: 'Cancelación con 15 días o más: reembolso del 100 %; entre 7 y 14 días se retiene el 50 %.' }
+      : { icono: 'calendar', texto: 'Cancelación con 15 días o más: reembolso del 100 %; con menos de 7 días o No-Show se retiene el 100 %.' },
+    { icono: 'moon', texto: 'Silencio nocturno desde las 10:00 p.m. No se fuma ni vapea en áreas interiores.' },
+    { icono: 'users', texto: 'Segundo piso: grupos de 8 a 14 personas. Solo ingresan las personas registradas; no hay visitantes.' },
+    { icono: 'id', texto: 'Cada huésped presenta documento original; los menores deben viajar con un padre o autorización autenticada.' },
   ];
 }
