@@ -13,6 +13,9 @@ export interface TarifaTipo {
   baja: number;
   media: number;
   alta: number;
+  ninosBaja?: number;
+  ninosMedia?: number;
+  ninosAlta?: number;
 }
 
 interface TarifaApi {
@@ -21,6 +24,9 @@ interface TarifaApi {
   precioBaja: number;
   precioMedia: number;
   precioAlta: number;
+  precioNinoBaja?: number;
+  precioNinoMedia?: number;
+  precioNinoAlta?: number;
 }
 
 /**
@@ -54,6 +60,7 @@ export class TarifaService {
     this.peticion$ ??= this.http.get<TarifaApi[]>(`${environment.apiUrl}/tarifas`).pipe(
       map(lista => lista.map(t => ({
         tipo: t.tipoReserva, nombre: t.nombre, baja: t.precioBaja, media: t.precioMedia, alta: t.precioAlta,
+        ninosBaja: t.precioNinoBaja, ninosMedia: t.precioNinoMedia, ninosAlta: t.precioNinoAlta,
       }))),
       tap({
         next: lista => { this.tarifas.set(lista); this.error.set(false); },

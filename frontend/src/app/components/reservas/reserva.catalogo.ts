@@ -254,6 +254,9 @@ export interface TarifaPorTemporada {
   baja: number;
   media: number;
   alta: number;
+  ninosBaja?: number;
+  ninosMedia?: number;
+  ninosAlta?: number;
 }
 
 export interface EntradaPrecio {
@@ -268,27 +271,34 @@ export interface EntradaPrecio {
 
 export interface Precio {
   porPersona: number;   // tarifa por persona (y noche, en hospedaje)
+  porNino: number;      // tarifa de niños de 4 a 10 años
   adultos: number;      // total adultos por noche
   ninos: number;        // total niños por noche
   noche: number;
   total: number;
 }
 
-export const PRECIO_VACIO: Precio = { porPersona: 0, adultos: 0, ninos: 0, noche: 0, total: 0 };
+export const PRECIO_VACIO: Precio = { porPersona: 0, porNino: 0, adultos: 0, ninos: 0, noche: 0, total: 0 };
 
 /**
  * Regla de precio (la misma que aplica el backend al crear la reserva):
  * tarifa por persona del tipo de reserva en la temporada de llegada × noches.
- * Adultos y niños de 11 años en adelante pagan tarifa completa, de 4 a 10
- * años el 60 % y bebés (0 a 3) no pagan. Las tarifas se editan en SOGO.
+ * Adultos y jóvenes de 11 años en adelante pagan tarifa completa; los niños
+ * de 4 a 10 años usan la tarifa infantil específica cuando existe, y los bebés
+ * de 0 a 3 años no pagan.
  */
 export function calcularPrecio(e: EntradaPrecio): Precio {
   if (!e.tarifa) return PRECIO_VACIO;
   const porPersona = e.tarifa[e.temporada];
+  const porNino = e.temporada === 'alta'
+    ? e.tarifa.ninosAlta ?? porPersona * 0.6
+    : e.temporada === 'media'
+      ? e.tarifa.ninosMedia ?? porPersona * 0.6
+      : e.tarifa.ninosBaja ?? porPersona * 0.6;
   const adultos = e.adultos * porPersona;
-  const ninos = e.ninos10 * porPersona * 0.6 + e.ninos11 * porPersona;
+  const ninos = e.ninos10 * porNino + e.ninos11 * porPersona;
   const noche = adultos + ninos;
-  return { porPersona, adultos, ninos, noche, total: noche * (e.deDia ? 1 : Math.max(e.noches, 1)) };
+  return { porPersona, porNino, adultos, ninos, noche, total: noche * (e.deDia ? 1 : Math.max(e.noches, 1)) };
 }
 
 

@@ -27,8 +27,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TarifaService {
 
-    private static final double FACTOR_NINOS_4_A_10 = 0.6;
-
     private final TarifaReservaRepository tarifas;
     private final CalendarioTemporadas calendario;
 
@@ -37,19 +35,36 @@ public class TarifaService {
         return tarifas.findAll();
     }
 
-    /**
-     * Si la tabla está vacía (base nueva sin el script 19 de SOGO), crea las
-     * tarifas iniciales para que la web pueda cotizar. SOGO las ajusta después.
-     */
+    /** Sincroniza las tarifas 2027 para que el reservador y el backend usen los mismos valores. */
     @EventListener(ApplicationReadyEvent.class)
     @Transactional
     public void crearTarifasIniciales() {
-        if (tarifas.count() > 0) return;
         LocalDateTime ahora = LocalDateTime.now();
-        tarifas.save(new TarifaReserva(null, "individual", "Hospedaje individual", 35000.0, 45000.0, 60000.0, ahora));
-        tarifas.save(new TarifaReserva(null, "familiar", "Familia o grupo", 35000.0, 45000.0, 60000.0, ahora));
-        tarifas.save(new TarifaReserva(null, "pasadia", "Pasadía", 35000.0, 45000.0, 60000.0, ahora));
-        tarifas.save(new TarifaReserva(null, "grupal", "Grupo de trabajo", 60000.0, 75000.0, 90000.0, ahora));
+        actualizarTarifa("individual", "Hospedaje individual", 55000.0, 65000.0, 75000.0,
+                null, null, null, ahora);
+        actualizarTarifa("familiar", "Grupo familiar", 44000.0, 55000.0, 64000.0,
+                null, null, null, ahora);
+        actualizarTarifa("pasadia", "Pasadía", 25000.0, 30000.0, 40000.0,
+                12000.0, 15000.0, 20000.0, ahora);
+        actualizarTarifa("grupal", "Equipo de trabajo", 20000.0, 25000.0, 35000.0,
+                null, null, null, ahora);
+    }
+
+    private void actualizarTarifa(String tipo, String nombre, double baja, double media, double alta,
+                                  Double ninoBaja, Double ninoMedia, Double ninoAlta,
+                                  LocalDateTime ahora) {
+        TarifaReserva tarifa = tarifas.findByTipoReserva(tipo)
+                .orElseGet(() -> new TarifaReserva(null, tipo, nombre, baja, media, alta,
+                        ninoBaja, ninoMedia, ninoAlta, ahora));
+        tarifa.setNombre(nombre);
+        tarifa.setPrecioBaja(baja);
+        tarifa.setPrecioMedia(media);
+        tarifa.setPrecioAlta(alta);
+        tarifa.setPrecioNinoBaja(ninoBaja);
+        tarifa.setPrecioNinoMedia(ninoMedia);
+        tarifa.setPrecioNinoAlta(ninoAlta);
+        tarifa.setFechaModificacion(ahora);
+        tarifas.save(tarifa);
     }
 
     /** Calcula y fija en la reserva: temporada, noches, precio por noche y total. */
@@ -64,12 +79,13 @@ public class TarifaService {
 
         String temporada = temporada(reserva.getFechaIngreso());
         double porPersona = tarifa.precioEn(temporada);
+        double porNino = tarifa.precioNinoEn(temporada, porPersona);
         int adultos = valor(reserva.getHuespedes());
         int ninos11 = valor(reserva.getNinos11());
         int ninos10 = valor(reserva.getNinos10());
         if (adultos < 1) throw new RuntimeException("Debe haber al menos un adulto en la reserva");
 
-        double porNoche = (adultos + ninos11) * porPersona + ninos10 * porPersona * FACTOR_NINOS_4_A_10;
+        double porNoche = (adultos + ninos11) * porPersona + ninos10 * porNino;
         boolean deDia = "pasadia".equals(tipo) || "grupal".equals(tipo);
         int noches = deDia ? 1 : Math.max(valor(reserva.getNoches()), 1);
 

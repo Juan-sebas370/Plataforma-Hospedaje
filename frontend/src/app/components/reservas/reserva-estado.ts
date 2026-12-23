@@ -21,7 +21,7 @@ export interface ConfigViaje {
   fechaSalida: string;
   adultos: number;
   ninos11: number;   // 11 a 17 años: tarifa completa
-  ninos10: number;   // 4 a 10 años: 60 %
+  ninos10: number;   // 4 a 10 años: tarifa infantil
   ninos3: number;    // 0 a 3 años: gratis
 }
 

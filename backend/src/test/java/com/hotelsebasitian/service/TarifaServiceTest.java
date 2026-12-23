@@ -33,12 +33,17 @@ class TarifaServiceTest {
         servicio = new TarifaService(tarifas, calendario);
         when(calendario.temporada(any())).thenReturn("baja");
         when(tarifas.findByTipoReserva(anyString())).thenReturn(Optional.empty());
-        when(tarifas.findByTipoReserva("individual")).thenReturn(Optional.of(tarifa("individual", 35000, 45000, 60000)));
-        when(tarifas.findByTipoReserva("pasadia")).thenReturn(Optional.of(tarifa("pasadia", 35000, 45000, 60000)));
+        when(tarifas.findByTipoReserva("individual")).thenReturn(Optional.of(tarifa("individual", 55000, 65000, 75000)));
+        when(tarifas.findByTipoReserva("pasadia")).thenReturn(Optional.of(tarifaPasadia()));
     }
 
     private static TarifaReserva tarifa(String tipo, double baja, double media, double alta) {
-        return new TarifaReserva(null, tipo, tipo, baja, media, alta, null);
+        return new TarifaReserva(null, tipo, tipo, baja, media, alta, null, null, null, null);
+    }
+
+    private static TarifaReserva tarifaPasadia() {
+        return new TarifaReserva(null, "pasadia", "Pasadía", 25000.0, 30000.0, 40000.0,
+                12000.0, 15000.0, 20000.0, null);
     }
 
     private static Reserva reserva(String tipo, int adultos, int ninos11, int ninos10, int noches) {
@@ -59,8 +64,8 @@ class TarifaServiceTest {
         servicio.aplicarPrecio(r);
 
         assertThat(r.getTemporada()).isEqualTo("baja");
-        assertThat(r.getPrecioNoche()).isEqualTo(70000.0);
-        assertThat(r.getPrecioTotal()).isEqualTo(210000.0);
+        assertThat(r.getPrecioNoche()).isEqualTo(110000.0);
+        assertThat(r.getPrecioTotal()).isEqualTo(330000.0);
     }
 
     @Test
@@ -69,8 +74,8 @@ class TarifaServiceTest {
         Reserva r = reserva("individual", 1, 1, 1, 1);
         servicio.aplicarPrecio(r);
 
-        // 2 × 35.000 + 0,6 × 35.000 = 91.000
-        assertThat(r.getPrecioNoche()).isEqualTo(91000.0);
+        // 2 × 55.000 + 0,6 × 55.000 = 143.000
+        assertThat(r.getPrecioNoche()).isEqualTo(143000.0);
     }
 
     @Test
@@ -81,7 +86,7 @@ class TarifaServiceTest {
         servicio.aplicarPrecio(r);
 
         assertThat(r.getTemporada()).isEqualTo("alta");
-        assertThat(r.getPrecioTotal()).isEqualTo(120000.0);
+        assertThat(r.getPrecioTotal()).isEqualTo(150000.0);
     }
 
     @Test
@@ -91,7 +96,17 @@ class TarifaServiceTest {
         servicio.aplicarPrecio(r);
 
         assertThat(r.getNoches()).isEqualTo(1);
-        assertThat(r.getPrecioTotal()).isEqualTo(70000.0);
+        assertThat(r.getPrecioTotal()).isEqualTo(50000.0);
+    }
+
+    @Test
+    @DisplayName("la pasadía usa la tarifa infantil específica")
+    void pasadiaTarifaInfantil() {
+        Reserva r = reserva("pasadia", 1, 0, 1, 1);
+        servicio.aplicarPrecio(r);
+
+        assertThat(r.getPrecioNoche()).isEqualTo(37000.0);
+        assertThat(r.getPrecioTotal()).isEqualTo(37000.0);
     }
 
     @Test
@@ -102,7 +117,7 @@ class TarifaServiceTest {
         r.setPrecioNoche(1.0);
         servicio.aplicarPrecio(r);
 
-        assertThat(r.getPrecioTotal()).isEqualTo(35000.0);
+        assertThat(r.getPrecioTotal()).isEqualTo(55000.0);
     }
 
     @Test

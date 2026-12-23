@@ -40,6 +40,15 @@ public class TarifaReserva {
     @Column(name = "precio_alta", nullable = false)
     private Double precioAlta;
 
+    @Column(name = "precio_nino_baja")
+    private Double precioNinoBaja;
+
+    @Column(name = "precio_nino_media")
+    private Double precioNinoMedia;
+
+    @Column(name = "precio_nino_alta")
+    private Double precioNinoAlta;
+
     @Column(name = "fecha_modificacion")
     private LocalDateTime fechaModificacion;
 
@@ -49,5 +58,14 @@ public class TarifaReserva {
             case "media" -> precioMedia;
             default -> precioBaja;
         };
+    }
+
+    public double precioNinoEn(String temporada, double tarifaAdulto) {
+        Double precio = switch (temporada) {
+            case "alta" -> precioNinoAlta;
+            case "media" -> precioNinoMedia;
+            default -> precioNinoBaja;
+        };
+        return precio == null ? tarifaAdulto * 0.6 : precio;
     }
 }

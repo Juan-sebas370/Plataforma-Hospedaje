@@ -23,7 +23,7 @@ export class PasoViaje {
   readonly grupos: { campo: CampoPersonas; titulo: string; detalle: string; nota?: string; min: number }[] = [
     { campo: 'adultos', titulo: 'Adultos', detalle: '18 años o más', min: 1 },
     { campo: 'ninos11', titulo: 'Jóvenes', detalle: '11 a 17 años', nota: 'Tarifa completa', min: 0 },
-    { campo: 'ninos10', titulo: 'Niños', detalle: '4 a 10 años', nota: '60 % de la tarifa', min: 0 },
+    { campo: 'ninos10', titulo: 'Niños', detalle: '4 a 10 años', nota: 'Tarifa infantil', min: 0 },
     { campo: 'ninos3', titulo: 'Bebés', detalle: '0 a 3 años', nota: 'Gratis · duermen con sus papás', min: 0 },
   ];
 

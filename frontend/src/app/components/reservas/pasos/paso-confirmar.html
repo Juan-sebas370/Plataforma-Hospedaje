@@ -72,7 +72,7 @@
       <div><dt>Tarifa por persona{{ estado.esDia() ? '' : ' / noche' }}</dt><dd>{{ formatCOP(estado.precio().porPersona) }}</dd></div>
       <div><dt>{{ plural(estado.config().adultos + estado.config().ninos11, 'persona') }} con tarifa completa</dt><dd>{{ formatCOP(estado.precio().adultos + estado.config().ninos11 * estado.precio().porPersona) }}</dd></div>
       @if (estado.config().ninos10) {
-        <div><dt>{{ plural(estado.config().ninos10, 'niño') }} (60 %)</dt><dd>{{ formatCOP(estado.config().ninos10 * estado.precio().porPersona * .6) }}</dd></div>
+        <div><dt>{{ plural(estado.config().ninos10, 'niño') }} · {{ formatCOP(estado.precio().porNino) }} c/u</dt><dd>{{ formatCOP(estado.config().ninos10 * estado.precio().porNino) }}</dd></div>
       }
       @if (estado.config().ninos3) {
         <div><dt>{{ plural(estado.config().ninos3, 'bebé') }}</dt><dd class="gratis">Gratis</dd></div>
