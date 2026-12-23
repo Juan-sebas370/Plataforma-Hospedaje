@@ -591,7 +591,7 @@ export const paginas: Translation = {
       q12: '噪音和吸烟规则是什么？',
       a12: '白天音乐保持适度，晚上 10:00 前保持低音；之后实行夜间静音。客房、卫生间、厨房、夹层及其他室内区域<strong>禁止吸烟或使用电子烟</strong>。',
       q13: '在哪里申请预订或查阅政策？',
-      a13: '请使用 <strong>hospedajesebastianfilandia@gmail.com</strong> 或官方 WhatsApp <strong>+57 311 340 8867</strong>。也可查看完整政策和住宿规定。',
+      a13: '<strong>邮箱：</strong>hospedajesebastianfilandia@gmail.com<br><strong>WhatsApp：</strong>+57 311 340 8867<br>也可查看完整政策和住宿规定。',
     },
   },
   pol: {

@@ -591,7 +591,7 @@ export const paginas: Translation = {
       q12: '소음과 흡연 규정은 무엇인가요?',
       a12: '낮에는 음악을 적당히, 오후 10시까지는 낮게 유지하며 이후 야간 정숙을 적용합니다. 객실, 욕실, 주방, 메자닌 등 실내에서는 <strong>흡연 또는 베이핑이 금지</strong>됩니다.',
       q13: '예약이나 정책은 어디에 문의하나요?',
-      a13: '<strong>hospedajesebastianfilandia@gmail.com</strong> 또는 공식 WhatsApp <strong>+57 311 340 8867</strong>로 문의하세요. 전체 정책과 이용 규칙도 확인할 수 있습니다.',
+      a13: '<strong>이메일:</strong> hospedajesebastianfilandia@gmail.com<br><strong>WhatsApp:</strong> +57 311 340 8867<br>전체 정책과 이용 규칙도 확인할 수 있습니다.',
     },
   },
   pol: {

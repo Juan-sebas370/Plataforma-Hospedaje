@@ -591,7 +591,7 @@ export const paginas: Translation = {
       q12: 'Quais regras de ruído e fumaça se aplicam?',
       a12: 'A música deve ser moderada durante o dia e baixa até 22h; depois começa o silêncio noturno. É <strong>proibido fumar ou usar vape</strong> em quartos, banheiros, cozinha, mezanino e demais áreas internas.',
       q13: 'Onde solicito uma reserva ou política?',
-      a13: 'Use <strong>hospedajesebastianfilandia@gmail.com</strong> ou o WhatsApp oficial <strong>+57 311 340 8867</strong>. Também é possível consultar todas as políticas e regras.',
+      a13: '<strong>E-mail:</strong> hospedajesebastianfilandia@gmail.com<br><strong>WhatsApp:</strong> +57 311 340 8867<br>Também é possível consultar todas as políticas e regras.',
     },
   },
   pol: {

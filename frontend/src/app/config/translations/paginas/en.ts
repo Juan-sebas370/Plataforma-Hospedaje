@@ -591,7 +591,7 @@ export const paginas: Translation = {
       q12: 'Which noise and smoking rules apply?',
       a12: 'Music must remain moderate during the day and low until 10:00 p.m.; nighttime quiet starts after that. <strong>Smoking or vaping is prohibited</strong> in bedrooms, bathrooms, kitchen, mezzanine and other indoor areas.',
       q13: 'Where can I request a booking or policy?',
-      a13: 'Use <strong>hospedajesebastianfilandia@gmail.com</strong> or the official WhatsApp <strong>+57 311 340 8867</strong>. You can also view the complete policies and house rules.',
+      a13: '<strong>Email:</strong> hospedajesebastianfilandia@gmail.com<br><strong>WhatsApp:</strong> +57 311 340 8867<br>You can also view the complete policies and house rules.',
     },
   },
   pol: {

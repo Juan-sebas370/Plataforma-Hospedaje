@@ -591,7 +591,7 @@ export const paginas: Translation = {
       q12: 'Quelles sont les règles de bruit et de fumée ?',
       a12: 'La musique reste modérée dans la journée et faible jusqu’à 22 h ; ensuite le silence nocturne s’applique. Il est <strong>interdit de fumer ou vapoter</strong> dans les chambres, salles de bain, cuisine, mezzanine et autres espaces intérieurs.',
       q13: 'Où demander une réservation ou une politique ?',
-      a13: 'Utilisez <strong>hospedajesebastianfilandia@gmail.com</strong> ou le WhatsApp officiel <strong>+57 311 340 8867</strong>. Vous pouvez aussi consulter toutes les politiques et règles.',
+      a13: '<strong>E-mail :</strong> hospedajesebastianfilandia@gmail.com<br><strong>WhatsApp :</strong> +57 311 340 8867<br>Vous pouvez aussi consulter toutes les politiques et règles.',
     },
   },
   pol: {
